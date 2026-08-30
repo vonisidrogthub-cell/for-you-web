@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For you 💗</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 500px;
+      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4f91;
+      margin-bottom: 15px;
+      font-size: 35px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 25px;
+      border-radius: 30px;
+      background: #ff5c9a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff347f;
+      transform: scale(1.08);
+    }
+
+    #secretMessage {
+      margin-top: 25px;
+      color: #ff4f91;
+      font-weight: bold;
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 25px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .small-text {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Hi, Chan! 💗</h1>
+
+    <p>
+      I made this little website because I wanted to tell you something
+      in a slightly different way.
+    </p>
+
+    <button onclick="showMessage()">
+      Click Me 🌷
+    </button>
+
+    <p id="secretMessage">
+      I just wanted you to know that you make ordinary days
+      a little more special. I'm really glad I got to know you. 💕
+    </p>
+
+    <div class="small-text">
+      Made especially for someone special ✨
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      const message = document.getElementById("secretMessage");
+      message.style.display = "block";
+
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration =
+          Math.random() * 3 + 3 + "s";
+
+        heart.style.fontSize =
+          Math.random() * 20 + 15 + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
